@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5ea03a">
+  <title>LINKS</title>
+
+  <!-- Fontes pixeladas (precisam de internet no site publicado) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --yellow: #ffff55;
+      --text: #fff;
+      --shadow: #3f3f3f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 120px 22px 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--text);
+      font-family: "VT323", "Courier New", monospace;
+      image-rendering: pixelated;
+      /* Camadas: escurecimento, fundo.png (opcional) e terra gerada pelo script */
+      background-color: #5b3f2a;
+      background-image:
+        linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)),
+        url("./fundo.png"),
+        var(--dirt, none);
+      background-size: auto, cover, 96px 96px;
+      background-repeat: no-repeat, no-repeat, repeat;
+      background-position: 0 0, center, 0 0;
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    /* Faixa de grama no topo */
+    .grass {
+      position: fixed;
+      z-index: 4;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 36px;
+      background-color: #5ea03a;
+      background-image: var(--grass, none);
+      background-size: 72px 72px;
+      image-rendering: pixelated;
+      border-bottom: 8px solid #3b2a1a;
+      box-shadow: 0 8px 0 rgba(0,0,0,.35);
+    }
+
+    /* Botão de voltar (estilo botão do jogo) */
+    .home-button {
+      position: fixed;
+      z-index: 5;
+      top: 58px;
+      left: 22px;
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      text-decoration: none;
+      background-color: #7f7f7f;
+      background-image: var(--stone, none);
+      background-size: 64px 64px;
+      image-rendering: pixelated;
+      border: 4px solid #000;
+      box-shadow: inset 4px 4px 0 #bdbdbd, inset -4px -4px 0 #4a4a4a;
+    }
+
+    .home-button svg { width: 22px; height: 22px; filter: drop-shadow(2px 2px 0 #3f3f3f); }
+
+    .home-button:hover,
+    .home-button:focus-visible {
+      outline: none;
+      background-image: linear-gradient(rgba(120,135,255,.4), rgba(120,135,255,.4)), var(--stone, none);
+      color: var(--yellow);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 620px);
+      text-align: center;
+    }
+
+    .logo {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 52px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Press Start 2P", "Courier New", monospace;
+      font-size: clamp(22px, 5.2vw, 38px);
+      line-height: 1.6;
+      font-weight: 400;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      text-wrap: balance;
+      color: #cfcfcf;
+      /* efeito 3D de bloco de pedra */
+      text-shadow:
+        1px 1px 0 #6e6e6e, 2px 2px 0 #6e6e6e, 3px 3px 0 #555,
+        4px 4px 0 #555, 5px 5px 0 #333, 6px 6px 0 #222, 8px 8px 0 rgba(0,0,0,.4);
+    }
+
+    /* "Splash text" amarelo, igual ao menu do jogo */
+    .splash {
+      position: absolute;
+      right: -26px;
+      bottom: -34px;
+      color: var(--yellow);
+      font-size: 30px;
+      line-height: 1;
+      white-space: nowrap;
+      text-shadow: 3px 3px 0 #3f3f00;
+      transform: rotate(-16deg);
+      transform-origin: center;
+      animation: pulse 1s steps(2, jump-none) infinite alternate;
+    }
+
+    .links { display: grid; gap: 16px; }
+
+    .link-card {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 20px 0 26px;
+      color: #e0e0e0;
+      text-align: left;
+      text-decoration: none;
+      background-color: #7f7f7f;
+      background-image: var(--stone, none);
+      background-size: 64px 64px;
+      image-rendering: pixelated;
+      border: 4px solid #000;
+      box-shadow: inset 4px 4px 0 #bdbdbd, inset -4px -4px 0 #4a4a4a;
+      animation: rise .5s steps(6, end) both;
+    }
+
+    .link-card:hover,
+    .link-card:focus-visible {
+      outline: none;
+      color: var(--yellow);
+      background-image: linear-gradient(rgba(120,135,255,.4), rgba(120,135,255,.4)), var(--stone, none);
+      box-shadow: inset 4px 4px 0 #d5d9ff, inset -4px -4px 0 #4b5290;
+    }
+
+    .link-card:active { transform: translateY(3px); }
+
+    .link-name {
+      font-size: 32px;
+      line-height: 1.1;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      text-shadow: 3px 3px 0 var(--shadow);
+    }
+
+    .link-card:hover .link-name { text-shadow: 3px 3px 0 #3f3f15; }
+
+    .arrow {
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-family: system-ui, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      background: rgba(0,0,0,.35);
+      border: 3px solid #000;
+    }
+
+    /* Aviso no estilo "tooltip" do inventário */
+    footer {
+      margin: 40px auto 0;
+      max-width: 540px;
+      padding: 14px 20px;
+      text-align: left;
+      font-size: 25px;
+      line-height: 1.3;
+      color: #e8e8e8;
+      background: rgba(16, 0, 16, .93);
+      border: 4px solid #000;
+      box-shadow: inset 0 0 0 3px #2a0a5e, 0 0 0 0 transparent;
+    }
+
+    footer strong { color: #ffaa00; font-weight: 400; }
+
+    @keyframes pulse {
+      from { transform: rotate(-16deg) scale(1); }
+      to   { transform: rotate(-16deg) scale(1.12); }
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 115px 16px 40px; background-attachment: scroll; }
+      .home-button { top: 56px; left: 14px; width: 46px; height: 46px; }
+      .logo { margin-bottom: 48px; }
+      .splash { right: -4px; bottom: -32px; font-size: 26px; }
+      .link-card { min-height: 68px; padding: 0 14px 0 18px; }
+      .link-name { font-size: 26px; }
+      footer { font-size: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="grass" aria-hidden="true"></div>
+
+  <!-- Troque o endereço abaixo pelo endereço do seu outro site. -->
+  <a class="home-button" href="https://beacons.ai/sleepyofc7/principal" aria-label="Ir para meu outro site" title="Voltar">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M3.5 10.6 12 3.8l8.5 6.8v9.1a1.3 1.3 0 0 1-1.3 1.3h-5.1v-6.2h-4.2V21H4.8a1.3 1.3 0 0 1-1.3-1.3v-9.1Z"
+        stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+    </svg>
+  </a>
+
+  <main>
+    <div class="logo">
+      <h1>Minecraft 26.66</h1>
+      <span class="splash">Baixe agora!</span>
+    </div>
+
+    <nav class="links" id="links" aria-label="Meus links"></nav>
+
+    <footer><strong>AVISO:</strong> Baixe a versão compatível com seu dispositivo</footer>
+  </main>
+
+  <script>
+    // Gera as texturas de pixel (terra, pedra e grama) direto no navegador.
+    function makeTile(base, variance) {
+      const size = 16;
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      const clamp = (n) => Math.max(0, Math.min(255, Math.round(n)));
+      for (let x = 0; x < size; x++) {
+        for (let y = 0; y < size; y++) {
+          let v = (Math.random() * 2 - 1) * variance;
+          if (Math.random() < 0.08) v -= variance * 1.4; // pixels mais escuros
+          ctx.fillStyle = `rgb(${clamp(base[0] + v)},${clamp(base[1] + v)},${clamp(base[2] + v)})`;
+          ctx.fillRect(x, y, 1, 1);
+        }
+      }
+      return `url(${canvas.toDataURL()})`;
+    }
+
+    const root = document.documentElement.style;
+    root.setProperty("--dirt", makeTile([121, 85, 58], 20));
+    root.setProperty("--stone", makeTile([128, 128, 128], 14));
+    root.setProperty("--grass", makeTile([94, 160, 58], 18));
+
+    // Edite esta lista para adicionar, remover ou alterar seus links.
+    const links = [
+      { name: "MINECRAFT 64 BITS", url: "https://www.mediafire.com/file/3b8v0ju86j5ttuw/Minecraft_26.66_%252864_BITS%2529_By_Sleepy.apk/file" },
+      { name: "MINECRAFT 32 BITS", url: "https://www.mediafire.com/file/kn3srk2oi7k8tlf/Minecraft_26.66_%252832_BITS%2529_By_Sleepy.apk/file" },
+    ];
+
+    const container = document.getElementById("links");
+
+    links.forEach((item, index) => {
+      const a = document.createElement("a");
+      a.className = "link-card";
+      a.href = item.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.style.animationDelay = `${index * 120}ms`;
+
+      const name = document.createElement("span");
+      name.className = "link-name";
+      name.textContent = item.name;
+
+      const arrow = document.createElement("span");
+      arrow.className = "arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "↗";
+
+      a.append(name, arrow);
+      container.appendChild(a);
+    });
+  </script>
+</body>
+</html>
